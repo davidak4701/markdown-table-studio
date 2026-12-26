@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在瀏覽器中編輯、整理與轉換 Markdown 表格。">
+  <title>Markdown Table Studio｜表格編輯器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <div class="brand-name">Markdown Table Studio</div>
+          <div class="brand-subtitle">清楚、快速、在瀏覽器完成</div>
+        </div>
+      </div>
+      <div class="topbar-note"><span class="secure-dot"></span>所有轉換都在本機執行</div>
+    </header>
+
+    <main class="workspace">
+      <section class="hero-row">
+        <div>
+          <p class="eyebrow">MARKDOWN → MARKDOWN</p>
+          <h1>Markdown 表格編輯器</h1>
+          <p class="hero-copy">貼上或拖放 Markdown，直接在表格中整理內容，再匯出乾淨一致的格式。</p>
+        </div>
+        <div class="hero-actions">
+          <button class="button button-quiet" id="exampleBtn" type="button"><span class="button-icon">✦</span>載入範例</button>
+          <label class="button button-primary" for="fileInput"><span class="button-icon">↑</span>上傳 .md</label>
+          <input id="fileInput" type="file" accept=".md,.markdown,text/markdown,text/plain" hidden>
+        </div>
+      </section>
+
+      <section class="panel source-panel" aria-labelledby="sourceTitle">
+        <div class="panel-heading">
+          <div>
+            <h2 id="sourceTitle"><span class="step">01</span>輸入 Markdown</h2>
+            <p>貼上 Markdown 或從 Excel 複製的範圍，亦可拖放 .md 檔案</p>
+          </div>
+          <button class="text-button" id="uploadBtn" type="button">選擇檔案 <span>↗</span></button>
+        </div>
+        <div class="source-layout">
+          <div class="source-editor-wrap">
+            <textarea id="source" spellcheck="false" placeholder="| 姓名 | 部門 | 狀態 |&#10;| --- | --- | --- |&#10;| 林雅婷 | 設計 | 進行中 |&#10;| 陳柏安 | 工程 | 已完成 |"></textarea>
+            <div class="editor-footer"><span class="code-label">MARKDOWN</span><span>支援 GitHub Flavored Markdown</span></div>
+          </div>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="拖放或選擇 Markdown 檔案">
+            <div class="drop-icon">↓</div>
+            <strong>拖放檔案至此</strong>
+            <span>或點擊選取 .md 檔案</span>
+            <small>檔案僅在本瀏覽器內讀取</small>
+          </div>
+        </div>
+        <div class="extract-row">
+          <button class="outline-button" id="extractBtn" type="button"><span>⌁</span> 從網頁擷取表格</button>
+          <span class="helper-text">需要將網頁上的表格轉成 Markdown？</span>
+        </div>
+        <div class="extract-panel" id="extractPanel" hidden>
+          <div class="extract-panel-inner">
+            <strong>從網頁擷取表格</strong>
+            <span>輸入網址擷取第一個表格，或透過擴充功能複製表格後貼到上方。</span>
+            <div class="extract-form"><input id="extractUrl" type="url" placeholder="貼上含有表格的網頁網址" aria-label="網頁網址"><button class="button button-primary" id="extractRunBtn" type="button">擷取 Markdown</button></div>
+            <small class="extract-warning">部分網站會因瀏覽器跨來源限制而無法直接讀取；若失敗，請改用下方擴充功能。</small>
+            <div class="extension-links">
+              <a href="https://chromewebstore.google.com/detail/table-detection-extractio/flnkfbknlpooopiejmcejcldfcffkkcf" target="_blank" rel="noopener">Chrome 擴充功能 ↗</a>
+              <a href="https://addons.mozilla.org/en-US/firefox/addon/table-extractor-tableconvert/" target="_blank" rel="noopener">Firefox 附加元件 ↗</a>
+              <a href="https://microsoftedge.microsoft.com/addons/detail/table-detection-extract/pckiffffenmnlnmhmbioajfdpoenahkj" target="_blank" rel="noopener">Edge 擴充功能 ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel editor-panel" aria-labelledby="editorTitle">
+        <div class="panel-heading editor-heading">
+          <div>
+            <h2 id="editorTitle"><span class="step">02</span>編輯與整理</h2>
+            <p>點擊儲存格即可編輯；可將 Excel 範圍直接貼上</p>
+          </div>
+          <div class="history-actions">
+            <button class="icon-button" id="undoBtn" type="button" aria-label="復原" title="復原">↶</button>
+            <button class="icon-button" id="redoBtn" type="button" aria-label="重做" title="重做">↷</button>
+            <span class="dimensions" id="dimensions">0 × 0</span>
+          </div>
+        </div>
+        <div class="toolbar" aria-label="表格工具">
+          <div class="tool-group"><span class="tool-label">結構</span><button id="transposeBtn" type="button">轉置</button><button id="clearBtn" type="button">清空內容</button></div>
+          <div class="tool-group"><span class="tool-label">整理</span><button id="deleteEmptyBtn" type="button">刪除空列</button><button id="dedupeBtn" type="button">移除重複</button></div>
+          <div class="tool-group"><span class="tool-label">大小寫</span><button id="upperBtn" type="button">大寫</button><button id="lowerBtn" type="button">小寫</button><button id="capitalizeBtn" type="button">首字大寫</button></div>
+        </div>
+        <div class="table-viewport">
+          <div id="grid" class="grid" aria-live="polite"></div>
+          <div class="empty-grid-hint">載入 Markdown 後，表格會顯示於此</div>
+        </div>
+        <div class="grid-actions">
+          <div class="row-actions">
+            <button class="small-button" id="addRowBtn" type="button">＋ 列</button>
+            <button class="small-button" id="addColBtn" type="button">＋ 欄</button>
+            <button class="small-button danger" id="deleteRowBtn" type="button">− 列</button>
+            <button class="small-button danger" id="deleteColBtn" type="button">− 欄</button>
+          </div>
+          <span class="selection-tip">從 Excel 複製範圍後，點選起始儲存格貼上</span>
+        </div>
+      </section>
+
+      <section class="panel options-panel" aria-labelledby="optionsTitle">
+        <div class="panel-heading compact-heading">
+          <div><h2 id="optionsTitle"><span class="step">03</span>格式化與輸出</h2><p>選擇輸出偏好，預覽會即時更新</p></div>
+        </div>
+        <div class="options-grid">
+          <div class="option-card">
+            <div class="option-card-title">表格樣式</div>
+            <label class="check-row"><input id="headerOpt" type="checkbox" checked><span class="checkmark"></span><span>第一列作為標題</span></label>
+            <label class="check-row"><input id="prettyOpt" type="checkbox" checked><span class="checkmark"></span><span>對齊欄寬（美化）</span></label>
+            <label class="check-row"><input id="simpleOpt" type="checkbox"><span class="checkmark"></span><span>簡潔模式</span></label>
+            <label class="check-row"><input id="lineOpt" type="checkbox"><span class="checkmark"></span><span>加入行號</span></label>
+            <label class="check-row"><input id="escapeOpt" type="checkbox"><span class="checkmark"></span><span>轉義特殊字元</span></label>
+          </div>
+          <div class="option-card">
+            <div class="option-card-title">文字格式</div>
+            <label class="check-row"><input id="boldRowOpt" type="checkbox"><span class="checkmark"></span><span>粗體標題列</span></label>
+            <label class="check-row"><input id="boldColOpt" type="checkbox"><span class="checkmark"></span><span>粗體第一欄</span></label>
+            <label class="select-row"><span>欄位對齊</span><select id="alignOpt"><option value="left">靠左</option><option value="center">置中</option><option value="right">靠右</option></select></label>
+            <label class="select-row"><span>多行文字</span><select id="multilineOpt"><option value="preserve">保留（&lt;br&gt;）</option><option value="space">替換為空格</option><option value="remove">移除換行</option></select></label>
+          </div>
+          <div class="option-card sort-card">
+            <div class="option-card-title">排序與取代</div>
+            <div class="inline-selects"><select id="sortColumn" aria-label="排序欄位"><option value="0">第 1 欄</option></select><select id="sortDirection" aria-label="排序方向"><option value="asc">升冪 ↑</option><option value="desc">降冪 ↓</option></select><button id="sortBtn" type="button">排序</button></div>
+            <div class="replace-fields"><input id="findInput" type="text" placeholder="尋找文字"><span>→</span><input id="replaceInput" type="text" placeholder="取代為"><button id="replaceBtn" type="button">取代</button></div>
+            <p class="option-note">尋找欄支援正規表示式；排序時保留標題列。</p>
+          </div>
+        </div>
+        <div class="output-heading"><div><strong>輸出預覽</strong><span>可直接複製或下載 .md</span></div><div class="output-actions"><button class="outline-button" id="copyBtn" type="button">複製 Markdown</button><button class="button button-primary" id="downloadBtn" type="button">下載 .md <span>↓</span></button></div></div>
+        <textarea id="output" readonly spellcheck="false" aria-label="Markdown 輸出預覽"></textarea>
+        <div class="status-bar"><span class="status-dot"></span><span id="status">準備就緒，資料只會在你的瀏覽器中處理。</span></div>
+      </section>
+    </main>
+    <footer class="footer"><span>Markdown Table Studio</span><span>快速、私密、開源精神的表格工具</span></footer>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>
